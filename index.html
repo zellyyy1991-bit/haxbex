@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#090d16">
   <title>HAXBEX</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/gh/wxyz-abcd/node-haxball@latest/examples_web/src/vendor/json5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/wxyz-abcd/node-haxball@latest/examples_web/src/vendor/pako-jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/wxyz-abcd/node-haxball@latest/src/api.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,6 +21,8 @@
 
 .upload-panel,.editor-note{background:#101927;border:1px solid #26364d;border-radius:12px;padding:19px;margin:14px 0}.upload-panel{display:grid;gap:12px;max-width:850px}.upload-panel label,.cup-form label{display:grid;gap:7px;color:#aebbd0;font-size:10px;font-weight:700}.upload-panel input,.cup-form textarea{width:100%;background:#0b1421;border:1px solid #2a3b54;border-radius:7px;padding:11px;color:#eaf1fb;font:12px Inter}.upload-panel input[type=file]{padding:9px}.media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.media-card{background:#101927;border:1px solid #24334a;border-radius:11px;padding:15px;min-width:0}.media-card h3{margin:0 0 7px;font:700 19px 'Barlow Condensed'}.media-card p{color:#91a1b8;font-size:10px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.media-card video{width:100%;max-height:340px;background:#05080e;border-radius:8px;margin:8px 0}.media-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.media-actions a,.media-actions button{color:#80b1ff;background:#172842;border:1px solid #2c4b75;border-radius:6px;padding:8px 10px;text-decoration:none;font:700 10px Inter;cursor:pointer}.editor-note{max-width:850px}.editor-note p{font-size:11px;line-height:1.7;color:#9aabc2}.trim-preview{width:100%;max-width:780px;max-height:420px;border-radius:9px;background:#05080e}.trim-controls{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:12px}.trim-controls label{display:grid;gap:7px;color:#aebbd0;font-size:10px}.trim-controls input{background:#0b1421;border:1px solid #2a3b54;border-radius:7px;padding:10px;color:#fff}.admin-news-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid #233148}.admin-news-row:last-child{border:0}.admin-news-row small{display:block;color:#8192aa;margin-top:4px}.danger{color:#ff8b9c!important}.upload-panel .primary-btn{justify-self:start}.upload-panel .section-heading{margin:0 0 4px}@media(max-width:900px){.media-grid{grid-template-columns:1fr}.trim-controls{grid-template-columns:1fr}.upload-panel{padding:14px}}
 
+
+.rooms-stats{margin:18px 0}.rooms-panel{padding:18px}.rooms-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.rooms-toolbar input[type=search]{background:#0b1320;border:1px solid #27364c;border-radius:7px;color:#eef3fb;padding:11px 12px;font:500 12px Inter;min-width:190px;outline:none}.rooms-toolbar input[type=search]:focus{border-color:#4c8cff}.rooms-check{display:flex;align-items:center;gap:6px;color:#9aabc2;font-size:11px}.rooms-check input{accent-color:#3978ff}.rooms-status{font-size:11px;color:#8ea2bf;padding:10px 2px}.rooms-status.error{color:#ff8e8e}.rooms-table-wrap{overflow:auto;max-height:65vh;border:1px solid #202c3e;border-radius:9px}.rooms-table{width:100%;border-collapse:collapse;min-width:650px}.rooms-table th{position:sticky;top:0;background:#121d2d;color:#8294ae;text-align:left;font-size:9px;letter-spacing:1px;padding:13px 14px}.rooms-table td{padding:12px 14px;border-top:1px solid #202c3e;color:#dce6f5;font-size:11px}.rooms-table tbody tr:hover{background:#142238}.rooms-name{font-weight:700;max-width:430px;overflow-wrap:anywhere}.rooms-sub{display:block;color:#71839e;font-size:9px;margin-top:4px}.rooms-country{font-weight:800;color:#8fb8ff;text-transform:uppercase}.rooms-join{background:#3978ff;border:1px solid #5590ff;color:#fff;border-radius:6px;padding:8px 12px;font:700 10px Inter;cursor:pointer;white-space:nowrap}.rooms-join:hover{background:#2867e8}.rooms-join:disabled{opacity:.45;cursor:not-allowed}.rooms-footnote{color:#71839e;font-size:10px;line-height:1.7;padding:13px 2px 2px}.section-description{color:#91a1b8;font-size:11px;margin:7px 0 0}@media(max-width:700px){.rooms-toolbar input[type=search]{width:100%;flex:1}.rooms-panel{padding:12px}.rooms-stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -32,6 +37,7 @@
         <button class="nav-item" data-page="rankings"><span class="nav-icon">▤</span><span data-i18n="rankings">Rankings</span></button>
         <button class="nav-item" data-page="teams"><span class="nav-icon">♧</span><span data-i18n="teams">Equipos</span></button>
         <button class="nav-item" data-page="cups"><span class="nav-icon">🏆</span><span data-i18n="cupsNav">Copas</span><span class="nav-new">NEW</span></button>
+        <button class="nav-item" data-page="rooms"><span class="nav-icon">◉</span><span>Salas en vivo</span><span class="nav-new">LIVE</span></button>
         <a class="nav-item discord-nav" href="https://discord.gg/VhqtuMkWZt" target="_blank" rel="noopener noreferrer"><span class="nav-icon">◉</span><span>Discord</span><span class="external-mark">↗</span></a>
       </nav>
       <div class="side-label extra-label" data-i18n="community">COMUNIDAD</div>
@@ -57,6 +63,34 @@
           <div class="avatar">XB</div>
         </div>
       </header>
+
+      <section class="page" id="page-rooms">
+        <div class="section-heading">
+          <div><div class="eyebrow">HAXBEX LIVE</div><h2>Salas públicas de HaxBall</h2><p class="section-description">Explorá las salas públicas disponibles en el listado de HaxBall.</p></div>
+          <button class="primary-btn" id="roomsRefreshBtn" type="button">↻ Actualizar salas</button>
+        </div>
+        <div class="stats-strip rooms-stats">
+          <div><small>SALAS ENCONTRADAS</small><b id="roomsTotal">—</b><span class="muted-stat">Sin límite artificial</span></div>
+          <div><small>JUGADORES EN LÍNEA</small><b id="roomsPlayers">—</b><span class="muted-stat">En salas listadas</span></div>
+          <div><small>ÚLTIMA ACTUALIZACIÓN</small><b id="roomsUpdated">—</b><span class="muted-stat">Se renueva automáticamente</span></div>
+        </div>
+        <div class="panel rooms-panel">
+          <div class="rooms-toolbar">
+            <input id="roomsSearch" type="search" placeholder="Buscar sala por nombre..." aria-label="Buscar sala por nombre">
+            <input id="roomsCountry" type="search" maxlength="2" placeholder="País (AR)" aria-label="Filtrar por país">
+            <label class="rooms-check"><input id="roomsShowLocked" type="checkbox" checked> Mostrar con contraseña</label>
+            <label class="rooms-check"><input id="roomsShowFull" type="checkbox" checked> Mostrar llenas</label>
+          </div>
+          <div class="rooms-status" id="roomsStatus" role="status">Preparando conexión con el listado público de HaxBall...</div>
+          <div class="rooms-table-wrap">
+            <table class="data-table rooms-table">
+              <thead><tr><th>SALA</th><th>PAÍS</th><th>JUGADORES</th><th>ACCESO</th><th></th></tr></thead>
+              <tbody id="roomsRows"><tr><td colspan="5">Cargando salas...</td></tr></tbody>
+            </table>
+          </div>
+          <div class="rooms-footnote">HAXBEX muestra las salas públicas que devuelve el servicio de HaxBall. Las salas privadas, ocultas o no publicadas no aparecen. Al tocar «Jugar», se abre la sala en HaxBall oficial.</div>
+        </div>
+      </section>
 
       <section class="page active" id="page-home">
         <div class="hero">
@@ -253,7 +287,7 @@ function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 async function editTeam(i){if(!isHaxbexAdmin)return;const t=teams[i];const name=prompt("Nombre del equipo:",t.name);if(name===null)return;const region=prompt("País o región:",t.region);if(region===null)return;if(!name.trim())return alert("El nombre no puede estar vacío.");const {error}=await db.from("teams").update({name:name.trim(),region:region.trim()}).eq("id",t.id);if(error){alert("No se pudo actualizar el equipo: "+error.message);return;}await loadPublicData();}
 async function deleteTeam(i){if(!isHaxbexAdmin||!confirm("¿Eliminar este equipo?"))return;const {error}=await db.from("teams").delete().eq("id",teams[i].id);if(error){alert("No se pudo eliminar el equipo: "+error.message);return;}await loadPublicData();}
 async function deleteCup(i){if(!isHaxbexAdmin||!confirm("¿Eliminar esta copa?"))return;const {error}=await db.from("cups").delete().eq("id",cups[i].id);if(error){alert("No se pudo eliminar la copa: "+error.message);return;}await loadPublicData();}
-function navigate(page){if(page==="admin"&&!isHaxbexAdmin){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-admin")?.classList.add("active");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById("crumbPage").textContent="Administración";document.getElementById("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});return;}document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+page)?.classList.add("active");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const names={home:lang==="es"?"Inicio":"Home",matches:lang==="es"?"Partidos":"Matches",players:lang==="es"?"Jugadores":"Players",rankings:"Rankings",teams:lang==="es"?"Equipos":"Teams",cups:lang==="es"?"Copas":"Cups",discord:"Discord",news:"HAXBEX News",highlights:"Highlights",editor:"Editor",admin:"Administración"};document.getElementById("crumbPage").textContent=names[page]||page;document.getElementById("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
+function navigate(page){if(page==="rooms"){setTimeout(startHaxbexRoomRefresh,0);}if(page==="admin"&&!isHaxbexAdmin){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-admin")?.classList.add("active");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById("crumbPage").textContent="Administración";document.getElementById("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});return;}document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+page)?.classList.add("active");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const names={home:lang==="es"?"Inicio":"Home",matches:lang==="es"?"Partidos":"Matches",players:lang==="es"?"Jugadores":"Players",rankings:"Rankings",teams:lang==="es"?"Equipos":"Teams",cups:lang==="es"?"Copas":"Cups",discord:"Discord",news:"HAXBEX News",highlights:"Highlights",editor:"Editor",admin:"Administración",rooms:"Salas en vivo"};document.getElementById("crumbPage").textContent=names[page]||page;document.getElementById("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
 document.addEventListener("click",e=>{const p=e.target.closest("[data-page]");if(p){e.preventDefault();navigate(p.dataset.page)}});
 document.getElementById("homePlayers").innerHTML="";
 document.getElementById("rankingRows").innerHTML="";
@@ -302,6 +336,76 @@ db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"){document.get
 let trimObjectUrl=null,trimOutputUrl=null,ffmpegInstance=null;
 document.getElementById("trimFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(!f.name.toLowerCase().endsWith(".mp4")){setStatus("trimStatus","Elegí un archivo MP4.",true);return;}if(trimObjectUrl)URL.revokeObjectURL(trimObjectUrl);trimObjectUrl=URL.createObjectURL(f);const v=document.getElementById("trimPreview");v.src=trimObjectUrl;v.hidden=false;document.getElementById("trimControls").hidden=false;v.onloadedmetadata=()=>{document.getElementById("trimEnd").value=Math.floor(v.duration*10)/10;document.getElementById("trimStart").max=v.duration;document.getElementById("trimEnd").max=v.duration;};});
 document.getElementById("trimExportBtn").addEventListener("click",async()=>{const file=document.getElementById("trimFile").files[0],start=Number(document.getElementById("trimStart").value),end=Number(document.getElementById("trimEnd").value),btn=document.getElementById("trimExportBtn");if(!file)return;if(!(end>start)){setStatus("trimStatus","El final debe ser mayor que el inicio.",true);return;}if(end-start>120){setStatus("trimStatus","Por ahora el recorte máximo es de 120 segundos.",true);return;}try{btn.disabled=true;setStatus("trimStatus","Cargando editor de video (la primera vez puede tardar)...");if(!ffmpegInstance){ffmpegInstance=FFmpeg.createFFmpeg({log:false,corePath:"https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js",progress:({ratio})=>setStatus("trimStatus","Procesando video: "+Math.round(ratio*100)+"%")});await ffmpegInstance.load();}const inputName="input.mp4",outputName="haxbex-cut.mp4";ffmpegInstance.FS("writeFile",inputName,new Uint8Array(await file.arrayBuffer()));await ffmpegInstance.run("-ss",String(start),"-i",inputName,"-t",String(end-start),"-c:v","libx264","-preset","ultrafast","-c:a","aac","-movflags","faststart",outputName);const data=ffmpegInstance.FS("readFile",outputName);const blob=new Blob([data.buffer],{type:"video/mp4"});if(trimOutputUrl)URL.revokeObjectURL(trimOutputUrl);trimOutputUrl=URL.createObjectURL(blob);const a=document.getElementById("trimDownload");a.href=trimOutputUrl;a.hidden=false;setStatus("trimStatus","Recorte listo. Descargalo y después podés subirlo a Highlights.");}catch(err){console.error(err);setStatus("trimStatus","No se pudo procesar el video en este navegador: "+(err.message||"error desconocido"),true);}finally{btn.disabled=false;}});
+
+/* HAXBEX public room directory: reads the live public list, without an artificial cap. */
+let haxbexRoomApi=null, haxbexRooms=[], haxbexRoomTimer=null, haxbexRoomsLoaded=false;
+const roomById = new Map();
+function setRoomsStatus(message,isError){const el=document.getElementById("roomsStatus");if(!el)return;el.textContent=message;el.classList.toggle("error",!!isError);}
+function renderHaxbexRooms(){
+  const rows=document.getElementById("roomsRows");if(!rows)return;
+  const q=(document.getElementById("roomsSearch").value||"").trim().toLocaleLowerCase();
+  const country=(document.getElementById("roomsCountry").value||"").trim().toLocaleLowerCase();
+  const showLocked=document.getElementById("roomsShowLocked").checked;
+  const showFull=document.getElementById("roomsShowFull").checked;
+  const visible=haxbexRooms.filter(room=>{
+    const d=room.data||room;
+    const name=String(d.name||"Sala sin nombre");
+    const flag=String(d.flag||d.country||"").toLowerCase();
+    const players=Number(d.players||0), max=Number(d.maxPlayers||d.maxPlayerCount||0);
+    if(q&&!name.toLocaleLowerCase().includes(q))return false;
+    if(country&&!flag.includes(country))return false;
+    if(!showLocked&&!!d.password)return false;
+    if(!showFull&&max>0&&players>=max)return false;
+    return true;
+  });
+  rows.replaceChildren();
+  if(!visible.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent=haxbexRooms.length?"No hay salas que coincidan con esos filtros.":"No se encontraron salas públicas.";tr.append(td);rows.append(tr);}
+  visible.forEach(room=>{
+    const d=room.data||room, id=String(room.id||d.id||"");
+    const name=String(d.name||"Sala sin nombre"), flag=String(d.flag||d.country||"—").toUpperCase();
+    const players=Number(d.players||0), max=Number(d.maxPlayers||d.maxPlayerCount||0);
+    const tr=document.createElement("tr");
+    const nameTd=document.createElement("td"),nameDiv=document.createElement("div"),sub=document.createElement("small");
+    nameDiv.className="rooms-name";nameDiv.textContent=name;sub.className="rooms-sub";sub.textContent="ID: "+id;nameTd.append(nameDiv,sub);
+    const countryTd=document.createElement("td");countryTd.className="rooms-country";countryTd.textContent=flag;
+    const playersTd=document.createElement("td");playersTd.textContent=players+" / "+(max||"?");
+    const accessTd=document.createElement("td");accessTd.textContent=d.password?"Con contraseña":"Pública";
+    const actionTd=document.createElement("td"),join=document.createElement("button");join.className="rooms-join";join.type="button";join.textContent="Jugar ↗";join.disabled=!id;
+    join.addEventListener("click",()=>{if(id)window.open("https://www.haxball.com/play?c="+encodeURIComponent(id),"_blank","noopener");});
+    actionTd.append(join);tr.append(nameTd,countryTd,playersTd,accessTd,actionTd);rows.append(tr);
+  });
+  document.getElementById("roomsTotal").textContent=visible.length.toLocaleString("es-AR");
+  document.getElementById("roomsPlayers").textContent=visible.reduce((sum,r)=>sum+Number((r.data||r).players||0),0).toLocaleString("es-AR");
+}
+async function refreshHaxbexRooms(){
+  const btn=document.getElementById("roomsRefreshBtn");if(btn)btn.disabled=true;
+  setRoomsStatus("Consultando el listado público de HaxBall...");
+  try{
+    if(!haxbexRoomApi){
+      if(typeof abcHaxballAPI!=="function")throw new Error("No se pudo cargar el módulo de salas. Revisá tu conexión e intentá de nuevo.");
+      haxbexRoomApi=abcHaxballAPI(window,{});
+    }
+    const list=await haxbexRoomApi.Utils.getRoomList();
+    if(!Array.isArray(list))throw new Error("El servicio devolvió un formato inesperado.");
+    haxbexRooms=list;
+    renderHaxbexRooms();
+    const now=new Date();
+    document.getElementById("roomsUpdated").textContent=now.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    setRoomsStatus("Lista actualizada: "+list.length.toLocaleString("es-AR")+" salas públicas recibidas. Se actualizará automáticamente cada 45 segundos.");
+    haxbexRoomsLoaded=true;
+  }catch(err){
+    console.error("HAXBEX room list:",err);
+    setRoomsStatus("No se pudo obtener el listado: "+(err&&err.message?err.message:"error de conexión")+". Podés volver a intentar con Actualizar salas.",true);
+  }finally{if(btn)btn.disabled=false;}
+}
+function startHaxbexRoomRefresh(){
+  if(!haxbexRoomsLoaded)refreshHaxbexRooms();
+  if(haxbexRoomTimer)clearInterval(haxbexRoomTimer);
+  haxbexRoomTimer=setInterval(()=>{if(document.getElementById("page-rooms")?.classList.contains("active"))refreshHaxbexRooms();},45000);
+}
+document.getElementById("roomsRefreshBtn").addEventListener("click",refreshHaxbexRooms);
+["roomsSearch","roomsCountry","roomsShowLocked","roomsShowFull"].forEach(id=>document.getElementById(id).addEventListener(id.includes("Show")?"change":"input",renderHaxbexRooms));
+
 loadMedia();
 
 document.getElementById("homeMatchTotal").textContent=matches.length;
